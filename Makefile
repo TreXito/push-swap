@@ -3,9 +3,11 @@ all: $(NAME)
 CC = cc
 CFLAGS = -Wextra -Werror -Wall
 CFILES = main.c
-OFILES = $(CFILES:.c=.o)
+PRINTF = ft_printf
+PRINTFFILES = ft_printf.c ft1.c ft2.c  
+OFILES = $(CFILES:.c=.o) "$(PRINTF)/(PRINTFFILES)"
 $(NAME) : $(OFILES)
-	ar rcs $(NAME) $(OFILES)
+	ar rcs $(NAME) $(OFILES) "$(PRINTF)/(PRINTFFILES)"
 
 clean: 
 	$(RM) $(OFILES)
