@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-int	check_duplicates(int *numbers, int size)
+int	check_duplicates(const int *numbers, int size)
 {
 	int	i;
 	int	j;
@@ -21,10 +21,25 @@ int	check_duplicates(int *numbers, int size)
 	return (0);
 }
 
+int	is_sorted(const int *numbers, int size)
+{
+	int	i;
+
+	i = 0;
+	while (i < size - 1)
+	{
+		if (numbers[i] > numbers[i + 1])
+			return (1);
+		i++;
+	}
+	return (0);
+}
+
 /* int	main(void)
 {
-	int numbers[] = {1,1,3,4,5};
+	int numbers[] = {1,1,3,5,4};
 	int size = 5;
-	printf("check: %d\n",check_duplicates(numbers, size));
+	printf("check_duplicates: %d\n", check_duplicates(numbers, size));
+	printf("check_is_sorted: %d\n", is_sorted(numbers, size));
 	return (0);
 } */
