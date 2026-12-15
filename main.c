@@ -30,7 +30,7 @@ int main(int argc, char **argv)
 	int j;
 	char *n;
 	int *numbers;
-
+	// todo malloc numbers, maybe overwrite numbers with its atoi instead of 2 variables
 	config.isbench = 0;
 	config.algo = NULL;
 	i = 1;
@@ -57,13 +57,13 @@ int main(int argc, char **argv)
 			}
 			*numbers = ft_atoi(n);
 			i++;
+			numbers++;
 		}
 		if (argc > i && (argv[i][0] < '0' || argv[i][0] > '9'))
 			return (write(2, "Error\n", 6), 0);
 	}
 	else
 		return (write(2, "Error\n", 6), 0);
-	// process args -> benchenabled bool algo char * linked list
 }
 
 int processargs(char *arg, t_config *config)
@@ -90,5 +90,3 @@ int processargs(char *arg, t_config *config)
 		return (write(2, "Error\n", 6), 0);
 	return (1);
 }
-
-
