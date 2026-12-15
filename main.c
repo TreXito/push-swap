@@ -50,6 +50,7 @@ int main(int argc, char **argv)
 		{
 			if (config.algo == NULL)
 				config.algo = "--adaptive";
+			// check if its needed to account for nondigits after digits
 			while (argc > i && argv[i])
 			{
 				n[j] =  argv[i][j];
@@ -89,4 +90,28 @@ int processargs(char *arg, t_config *config)
 	if (algos[i] == NULL && isalgo == 1)
 		return (write(2, "Error\n", 6), 0);
 	return (1);
+}
+int numbermod(int argc, int i, char *arg, t_config *config)
+{
+	char *n;
+	int j;
+
+	n = NULL;
+	j = 0;
+	while (argc > i && arg[0] >= '0' && arg[0] <= 9)
+		{
+			if (config->algo == NULL)
+				config->algo = "--adaptive";
+			// check if its needed to account for nondigits after digits
+			while (argc > i && arg[i])
+			{
+				n[j] =  arg[j];
+				j++;
+			}
+			*numbers = ft_atoi(n); // this is unfinished but i couldnt be arsed
+			i++;
+			numbers++;
+		}
+		if (argc > i && (argv[i][0] < '0' || argv[i][0] > '9'))
+			return (write(2, "Error\n", 6), 0);
 }
