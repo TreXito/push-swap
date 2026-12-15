@@ -6,7 +6,7 @@
 /*   By: ppodobri <ppodobri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 19:44:54 by okoliada          #+#    #+#             */
-/*   Updated: 2026/12/15 20:46:21 by ppodobri         ###   ########.fr       */
+/*   Updated: 2026/12/15 21:06:31 by ppodobri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@
 # include "ft_printf/ft_printf.h"
 
 int	ft_atoi(const char *nptr);
+int	ft_strncmp(const char *s1, const char *s2, size_t n);
 
 typedef struct s_node
 {

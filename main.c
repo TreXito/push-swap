@@ -6,7 +6,7 @@
 /*   By: ppodobri <ppodobri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 19:36:11 by ppodobri          #+#    #+#             */
-/*   Updated: 2026/12/15 20:50:47 by ppodobri         ###   ########.fr       */
+/*   Updated: 2026/12/15 21:55:02 by ppodobri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,11 +40,16 @@ int main(int argc, char **argv)
 	{
 		while (argc > i && argv[i][0] == '-')
 		{
-			processargs(argv[i], &config);
+			if (i == 3)
+				break;
+			if (processargs(argv[i], &config) == 0)
+				return (0);
 			i++;
 		}
 		while (argc > i && argv[i][0] >= '0' && argv[i][0] <= 9)
 		{
+			if (config.algo == NULL)
+				config.algo = "--adaptive";
 			while (argc > i && argv[i])
 			{
 				n[j] =  argv[i][j];
@@ -63,18 +68,27 @@ int main(int argc, char **argv)
 
 int processargs(char *arg, t_config *config)
 {
+	int isalgo;
 	int i;
 	char *algos[] = {"--simple", "--medium", "--complex", "--adaptive", NULL};
 	
+	isalgo = 1;
 	i = 0;
-	if (arg == "--bench")
+	if (ft_strncmp(arg, "--bench", 7) == 0)
+	{
+		if (config->isbench == 1)
+			return (write(2, "Error\n", 6), 0);
 		config-> isbench = 1;
+		isalgo = 0;
+	}
 	else if (arg[0] == '-' && arg[1] == '-')
 		config->algo = arg;
-	while (config-> algo != algos[i] && algos[i] != NULL)
+	
+	while (config-> algo != algos[i] && algos[i] != NULL && isalgo == 1)
 		i++;
-	if (algos[i] == NULL)
+	if (algos[i] == NULL && isalgo == 1)
 		return (write(2, "Error\n", 6), 0);
+	return (1);
 }
 
 
