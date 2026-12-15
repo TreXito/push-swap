@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ppodobri <ppodobri@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: okoliada <okoliada@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 19:36:11 by ppodobri          #+#    #+#             */
-/*   Updated: 2026/12/14 20:53:33 by ppodobri         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:36:10 by okoliada         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,21 +25,21 @@ int main(int argc, char **argv)
 	int j;
 	char *n;
 	int *numbers;
-	
+
 	i = 1;
 	j = 0;
-		
+
 	if (argc >= 2)
 	{
 		if (argv[i][0] >= '0' && argv[i][0] <= 9)
 		{
-			while (argv[i]) 
+			while (argv[i])
 			{
 				n[j] =  argv[i][j];
 				j++;
 			}
 			*numbers = ft_atoi(n);
-			i++; 
+			i++;
 		}
 	}
 	// process args -> benchenabled bool algo char * linked list
