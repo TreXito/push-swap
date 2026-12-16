@@ -6,7 +6,7 @@
 /*   By: ppodobri <ppodobri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 19:36:11 by ppodobri          #+#    #+#             */
-/*   Updated: 2026/12/16 17:06:58 by ppodobri         ###   ########.fr       */
+/*   Updated: 2026/12/16 18:18:58 by ppodobri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,6 @@ int main(int argc, char **argv)
 	t_config config;
 	int i;
 	int *numbers;
-	int j;
 	
 	config.isbench = 0;
 	config.algo = NULL;
@@ -46,13 +45,10 @@ int main(int argc, char **argv)
 				return (0);
 			i++;
 		}
-	j = i;
-	while (argc > j)
-		j++;
-	numbers = malloc(j);
-	config.argsize = j;
+	numbers = malloc(argc - i);
+	config.argsize = argc - i;
 	*numbers = (numbermod(argc, i, argv[i], &config));
-	printf("%i", *numbers); // todo numbers not correct
+	printf("%i", numbers[0]); // todo numbers not correct
 	}
 	else
 		return /* (write(2, "Error\n", 6), 0); */ (printf("%s%i", "error not enough args ", argc), 0);
@@ -90,7 +86,9 @@ int numbermod(int argc, int i, char *arg, t_config *config)
 		{
 			if (config->algo == NULL)
 				config->algo = "--adaptive";
+			printf("%s%s", "number before atoi \n", arg);
 			n = atoi(arg);
+			printf("%s%d", "number after atoi \n", n);
 			i++;
 		}
 		printf("%i", arg[0]);
