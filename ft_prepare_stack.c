@@ -29,7 +29,7 @@ t_node	*new_node(int num, int index) //or do this with whole int array
 	return (new_node);
 }
 
-t_node	prepare_stack(t_node *stack, int *numbers, int size)
+t_node	*prepare_stack(int *numbers, int size)
 {
 	int	i;
 	int	index;
@@ -45,15 +45,45 @@ t_node	prepare_stack(t_node *stack, int *numbers, int size)
 	{
 		index = get_index(numbers, numbers[i], size);
 		node = new_node(numbers[i], index);
+		printf("i: prep: %d\n", i);
 		if (head == NULL)
 			head = node;
 		else
-			tail = node;
+			tail->next = node;
+		tail = node;
+		i++;
 	}
 	return (head);
 }
 
 /* int	main(void)
 {
+	int	num[] = {1, 3, 2, 5, 4};
+	int size = 5;
+	t_node *stack;
+	t_node *start;
 
+	stack = NULL;
+	stack = prepare_stack(num, size);
+	start = stack;
+	if (!stack)
+	{
+		printf("stack is not prepared!\n");
+		return (1);
+	}
+	int i = 0;
+	while (i < size)
+	{
+		printf("[%d] -> %d\n", i, stack->value);
+		stack = stack->next;
+		i++;
+	}
+	i = 0;
+	while (i < size)
+	{
+		printf("[%d] -> %d\n", i, start->index);
+		start = start->next;
+		i++;
+	}
+	return (0);
 } */
