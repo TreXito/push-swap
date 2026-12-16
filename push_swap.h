@@ -6,7 +6,7 @@
 /*   By: ppodobri <ppodobri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 19:44:54 by okoliada          #+#    #+#             */
-/*   Updated: 2026/12/15 21:06:31 by ppodobri         ###   ########.fr       */
+/*   Updated: 2026/12/16 16:27:32 by ppodobri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,7 @@ typedef struct s_config
 {
 	int		isbench;
 	char *	algo;
+	size_t 	argsize;
 }	t_config;
 
 #endif

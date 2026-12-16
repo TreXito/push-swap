@@ -6,7 +6,7 @@
 /*   By: ppodobri <ppodobri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 19:53:07 by ppodobri          #+#    #+#             */
-/*   Updated: 2026/12/15 19:58:46 by ppodobri         ###   ########.fr       */
+/*   Updated: 2026/12/16 16:05:20 by ppodobri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,5 +30,6 @@ int	ft_atoi(const char *nptr)
 		converted = converted * 10 + *nptr - '0';
 		nptr++;
 	}
+	// if input == 2a5 return would be 2, maybe add exception if *char != '\0' 
 	return (sign * converted);
 }
