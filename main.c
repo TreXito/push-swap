@@ -6,7 +6,7 @@
 /*   By: ppodobri <ppodobri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 19:36:11 by ppodobri          #+#    #+#             */
-/*   Updated: 2026/12/16 18:18:58 by ppodobri         ###   ########.fr       */
+/*   Updated: 2026/12/18 16:45:36 by ppodobri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,8 @@ int main(int argc, char **argv)
 		}
 	numbers = malloc(argc - i);
 	config.argsize = argc - i;
+	printf("argv[%i]\n", i);
+	printf("%s", argv[i]);
 	*numbers = (numbermod(argc, i, argv[i], &config));
 	printf("%i", numbers[0]); // todo numbers not correct
 	}
@@ -81,17 +83,18 @@ int processargs(char *arg, t_config *config)
 int numbermod(int argc, int i, char *arg, t_config *config)
 {
 	int n;
-
-	while (argc > i && arg[0] >= '0' && arg[0] <= 9)
+	
+	printf("first number: %c", arg[0]);
+	if (argc > i && arg[0] >= '0' && arg[0] <= 9)
 		{
 			if (config->algo == NULL)
 				config->algo = "--adaptive";
 			printf("%s%s", "number before atoi \n", arg);
-			n = atoi(arg);
+			n = ft_atoi(arg);
 			printf("%s%d", "number after atoi \n", n);
 			i++;
 		}
-		printf("%i", arg[0]);
+		printf("number %i", n);
 		if (argc > i && (arg[0] < '0' || arg[0] > '9'))
 			return /* (write(2, "Error\n", 6), 0); */ (printf("%s%i", "error not a number", arg), 0);
 		return (n);
