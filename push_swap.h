@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ppodobri <ppodobri@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: okoliada <okoliada@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 19:44:54 by okoliada          #+#    #+#             */
-/*   Updated: 2026/12/16 16:27:32 by ppodobri         ###   ########.fr       */
+/*   Updated: 2026/12/18 17:32:40 by okoliada         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,9 +17,6 @@
 # include <stdlib.h>
 # include <stddef.h>
 # include "ft_printf/ft_printf.h"
-
-int	ft_atoi(const char *nptr);
-int	ft_strncmp(const char *s1, const char *s2, size_t n);
 
 typedef struct s_node
 {
@@ -34,5 +31,9 @@ typedef struct s_config
 	char *	algo;
 	size_t 	argsize;
 }	t_config;
+
+int	ft_atoi(const char *nptr);
+int	ft_strncmp(const char *s1, const char *s2, size_t n);
+int *handleinput(int argc, char **argv, t_config *config);
 
 #endif
