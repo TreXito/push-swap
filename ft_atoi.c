@@ -6,7 +6,7 @@
 /*   By: ppodobri <ppodobri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 19:53:07 by ppodobri          #+#    #+#             */
-/*   Updated: 2026/12/18 15:55:04 by ppodobri         ###   ########.fr       */
+/*   Updated: 2026/12/18 18:46:13 by ppodobri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ int	ft_atoi(const char *nptr)
 	sign = 1;
 	converted = 0;
 
-	printf("nptr: %s", nptr);
 	while ((*nptr > 8 && *nptr < 14) || *nptr == 32)
 		nptr++;
 	if (*nptr == '-' || *nptr == '+')

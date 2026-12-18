@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: okoliada <okoliada@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ppodobri <ppodobri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 19:36:11 by ppodobri          #+#    #+#             */
-/*   Updated: 2026/12/18 18:34:30 by okoliada         ###   ########.fr       */
+/*   Updated: 2026/12/18 18:49:59 by ppodobri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,9 +26,9 @@ int main(int argc, char **argv)
 	config.algo = NULL;
 
 	int *numbers = handleinput(argc, argv, &config);
-	printf("size: %ld\n", config.argsize);
+	printf("argsize: %ld\n", config.argsize);
 	for (size_t i = 0; i < config.argsize; i++)
-		printf("Number %li: %i", i, numbers[i]);
+		printf("Number %li: %i\n", i, numbers[i]);
 	return (0);
 }
 

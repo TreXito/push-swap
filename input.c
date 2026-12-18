@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   input.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: okoliada <okoliada@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ppodobri <ppodobri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 17:02:06 by ppodobri          #+#    #+#             */
-/*   Updated: 2026/12/18 18:02:01 by okoliada         ###   ########.fr       */
+/*   Updated: 2026/12/18 18:49:57 by ppodobri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,10 @@ int *handleinput(int argc, char **argv, t_config *config)
 {
 	int i;
 	int *numbers;
+	int j;
 
 	i = 1;
+	j = 0;
 	if (argc >= 2)
 	{
 		while (argc > i && argv[i][0] == '-')
@@ -35,13 +37,11 @@ int *handleinput(int argc, char **argv, t_config *config)
 		numbers = malloc(argc - i);
 		if (numbers == NULL)
 			return (write(2, "Error\n", 6), NULL);
-		printf("size: %ld\n", config->argsize);
-		printf("i: %d\n", i);
-		printf("argc: %d\n", argc);
 		while (argc > i && (argv[i][0] >= '0' && argv[i][0] <= '9'))
 		{
-			*numbers = (numbermod(argc, i, argv[i], config));
+			numbers[j] = (numbermod(argc, i, argv[i], config));
 			i++;
+			j++;
 		}
 	}
 	else
@@ -49,7 +49,7 @@ int *handleinput(int argc, char **argv, t_config *config)
 		printf("%s%i", "error not enough args ", argc);
 		return /* (write(2, "Error\n", 6), 0); */ (0);
 	}
-	return (NULL);
+	return (numbers);
 }
 
 int processargs(char *arg, t_config *config)
@@ -79,17 +79,12 @@ int processargs(char *arg, t_config *config)
 int numbermod(int argc, int i, char *arg, t_config *config)
 {
 	int n;
-
-	printf("first number: %c", arg[0]);
 		{
 			if (config->algo == NULL)
 				config->algo = "--adaptive";
-			printf("%s: %s\n", "number before atoi", arg);
 			n = ft_atoi(arg);
-			printf("%s: %d\n", "number after atoi", n);
 			i++;
 		}
-		printf("number %i\n", n);
 		if (argc > i && (arg[0] < '0' || arg[0] > '9'))
 			return /* (write(2, "Error\n", 6), 0); */ (printf("%s%s", "error not a number", arg), 0);
 		return (n);
