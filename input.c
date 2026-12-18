@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   input.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ppodobri <ppodobri@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: okoliada <okoliada@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 17:02:06 by ppodobri          #+#    #+#             */
-/*   Updated: 2026/12/18 19:17:58 by ppodobri         ###   ########.fr       */
+/*   Updated: 2026/12/18 21:05:47 by okoliada         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,31 +90,44 @@ int numbermod(int argc, int i, char *arg, t_config *config)
 		return (n);
 }
 
-t_node *movetolist(int *numbers, t_config *config, t_node *node)
-{	
+t_node *movetolist(int *numbers, t_config *config)
+{
 	int i;
-	t_node *head;
-	
-	head = node;
+	t_node	*node;
+	t_node 	*head;
+	t_node	*tail;
+
+	head = NULL;
+	tail = NULL;
 	i = 0;
 	while (config->argsize > i)
 	{
+		node = malloc(sizeof(t_node));
+		if (!node)
+			return (NULL);
 		node->value = numbers[i];
 		node->index = i;
-		node = node->next;
+		node->next = NULL;
+		if (!head)
+			head = node;
+		else
+			tail->next = node;
+		tail = node;
+		i++;
 	}
 	return (head);
 }
 
-void lstclear(t_node *list)
+t_node *lstclear(t_node *list) //add return for test
 {
 	t_node *next;
-	
+
 	while (list != NULL)
 	{
 		next = list->next;
-		list = NULL;
+		//list = NULL; // MB loses pointer to the current node;
 		free(list);
 		list = next;
 	}
+	return (NULL);
 }

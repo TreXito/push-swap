@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ppodobri <ppodobri@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: okoliada <okoliada@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 19:36:11 by ppodobri          #+#    #+#             */
-/*   Updated: 2026/12/18 18:49:59 by ppodobri         ###   ########.fr       */
+/*   Updated: 2026/12/18 21:13:50 by okoliada         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,33 @@ int main(int argc, char **argv)
 	printf("argsize: %ld\n", config.argsize);
 	for (size_t i = 0; i < config.argsize; i++)
 		printf("Number %li: %i\n", i, numbers[i]);
+
+	t_node *stack_a;
+	stack_a = movetolist(numbers, &config);
+	print_stack(stack_a);
+	stack_a = lstclear(stack_a);
+	print_stack(stack_a);
+	free(stack_a);
+	free(numbers);
 	return (0);
+}
+
+void	print_stack(t_node *stack)
+{
+	int i = 0;
+
+	if (stack == NULL)
+	{
+		printf("Stack clear\n");
+		return ;
+	}
+	while (stack->next)
+	{
+		printf("node[%d]: %d -> ", stack->index, stack->value);
+		stack = stack->next;
+	}
+	printf("node[%d]: %d", stack->index, stack->value);
+	printf("\n");
 }
 
 
