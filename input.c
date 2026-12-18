@@ -6,7 +6,7 @@
 /*   By: ppodobri <ppodobri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 17:02:06 by ppodobri          #+#    #+#             */
-/*   Updated: 2026/12/18 18:49:57 by ppodobri         ###   ########.fr       */
+/*   Updated: 2026/12/18 19:17:58 by ppodobri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,4 +88,33 @@ int numbermod(int argc, int i, char *arg, t_config *config)
 		if (argc > i && (arg[0] < '0' || arg[0] > '9'))
 			return /* (write(2, "Error\n", 6), 0); */ (printf("%s%s", "error not a number", arg), 0);
 		return (n);
+}
+
+t_node *movetolist(int *numbers, t_config *config, t_node *node)
+{	
+	int i;
+	t_node *head;
+	
+	head = node;
+	i = 0;
+	while (config->argsize > i)
+	{
+		node->value = numbers[i];
+		node->index = i;
+		node = node->next;
+	}
+	return (head);
+}
+
+void lstclear(t_node *list)
+{
+	t_node *next;
+	
+	while (list != NULL)
+	{
+		next = list->next;
+		list = NULL;
+		free(list);
+		list = next;
+	}
 }
